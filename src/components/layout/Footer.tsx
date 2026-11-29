@@ -24,8 +24,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-5 max-w-xs leading-relaxed text-mute">
-              Full Stack Developer building web, mobile and AI products. Open to
-              full-time roles.
+              Full Stack Developer and Manual Tester building and testing web, mobile
+              and AI products. Open to full-time roles.
             </p>
           </div>
 

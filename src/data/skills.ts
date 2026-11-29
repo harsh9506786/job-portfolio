@@ -1,31 +1,52 @@
-import { Brain, Cloud, Code, Database, Layout, Network, Server } from "lucide-react";
+import { Brain, Bug, Cloud, Code, Database, Layout } from "lucide-react";
 import type { SkillGroup } from "@/types";
 
 /** `familiar: true` marks working knowledge (shown with a dashed outline). */
 export const skillGroups: SkillGroup[] = [
   {
-    id: "frontend",
-    title: "Frontend",
+    id: "testing",
+    title: "Manual & QA Testing",
+    icon: Bug,
+    items: [
+      { name: "Manual Testing", short: "Mt" },
+      { name: "Functional Testing", short: "Ft" },
+      { name: "Regression Testing", short: "Rt" },
+      { name: "UI Testing", short: "Ui" },
+      { name: "API Testing", short: "Ap" },
+      { name: "Bug Reporting & Re-testing", short: "Br" },
+      { name: "Agile Methodology", short: "Ag" },
+      { name: "SDLC & STLC", short: "St" },
+    ],
+  },
+  {
+    id: "languages",
+    title: "Programming Languages",
+    icon: Code,
+    items: [
+      { name: "JavaScript", short: "JS" },
+      { name: "TypeScript", short: "TS" },
+      { name: "Python", short: "Py" },
+      { name: "SQL", short: "Sq" },
+      { name: "HTML/CSS", short: "Ht" },
+      { name: "C++", short: "C+" },
+      { name: "Dart", short: "Da" },
+    ],
+  },
+  {
+    id: "frameworks",
+    title: "Frameworks",
     icon: Layout,
     items: [
       { name: "React.js", short: "Re" },
       { name: "Next.js", short: "Nx" },
       { name: "React Native", short: "RN" },
-      { name: "HTML/CSS", short: "Ht" },
-      { name: "Tailwind CSS", short: "Tw" },
-      { name: "Flutter", short: "Fl", familiar: true },
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    icon: Server,
-    items: [
       { name: "Node.js", short: "No" },
       { name: "Express.js", short: "Ex" },
+      { name: "Tailwind CSS", short: "Tw" },
       { name: "REST APIs", short: "Rs" },
       { name: "GraphQL", short: "Gq" },
       { name: "Firebase", short: "Fb" },
+      { name: "Flutter", short: "Fl" },
     ],
   },
   {
@@ -35,6 +56,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "Gemini API", short: "Ge" },
       { name: "RAG", short: "Rg" },
+      { name: "n8n", short: "N8" },
       { name: "Embeddings", short: "Em" },
       { name: "Vector Search", short: "Vs" },
       { name: "Prompt Engineering", short: "Pe" },
@@ -61,30 +83,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Vercel", short: "Ve" },
       { name: "Railway", short: "Ry" },
       { name: "Render", short: "Rn" },
-    ],
-  },
-  {
-    id: "system-design",
-    title: "System Design",
-    icon: Network,
-    items: [
-      { name: "Load Balancing", short: "Lb" },
-      { name: "Caching", short: "Ca" },
-      { name: "DB Sharding", short: "Sh" },
-      { name: "Replication", short: "Rp" },
-      { name: "CAP Theorem", short: "Cp" },
-    ],
-  },
-  {
-    id: "languages",
-    title: "Languages",
-    icon: Code,
-    items: [
-      { name: "JavaScript", short: "JS" },
-      { name: "TypeScript", short: "TS" },
-      { name: "Python", short: "Py" },
-      { name: "C++", short: "C+" },
-      { name: "Dart", short: "Da", familiar: true },
     ],
   },
 ];

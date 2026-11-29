@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Brain, Briefcase, GraduationCap, Gauge, MapPin, Rocket, ShieldCheck } from "lucide-react";
+import { Brain, Briefcase, Bug, ClipboardCheck, GraduationCap, Gauge, MapPin, Rocket, ShieldCheck } from "lucide-react";
 import { Accent, SectionHeading } from "@/components/ui/SectionHeading";
 
 /**
@@ -29,12 +29,22 @@ const highlights = [
     title: "AI in real apps",
     text: "RAG and Gemini API features, built into projects like DocChat and DriveGo.",
   },
+  {
+    icon: Bug,
+    title: "Quality-minded testing",
+    text: "Manual functional, regression and UI testing, with clear, reproducible bug reports and re-testing of every fix.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "A developer's eye for bugs",
+    text: "Knowing how apps are built (React, Node.js, MongoDB, MySQL) helps me trace a bug to its root cause faster.",
+  },
 ];
 
 const facts = [
   {
     icon: Briefcase,
-    title: "Full Stack Developer @ Printonia Soft",
+    title: "Full Stack Developer (Development & Testing) @ Printonia Soft",
     text: "Remote · July 2026 – Present (Intern: July 2025 – June 2026)",
   },
   {
@@ -53,6 +63,7 @@ const roleTags = [
   { label: "Full Stack", rotate: "-6deg", style: "bg-ink text-cream" },
   { label: "React Native", rotate: "4deg", style: "bg-cream text-ink" },
   { label: "Node.js", rotate: "-3deg", style: "bg-ink text-amber" },
+  { label: "Manual Testing", rotate: "-4deg", style: "bg-amber text-ink" },
   { label: "AWS", rotate: "5deg", style: "bg-paper text-ink" },
 ];
 
@@ -145,8 +156,8 @@ export function About() {
             data-reveal
             className="mt-6 max-w-xl text-base leading-relaxed text-cream/75 sm:text-lg"
           >
-            I&apos;m Harshvardhan, a passionate and results-driven Development Engineer
-            with a solid full-stack background, building everything from clean,
+            I&apos;m Harshvardhan, a detail-oriented Manual Tester and Development Engineer
+            with a solid full-stack background, building and testing everything from clean,
             user-friendly interfaces to fast, scalable backends. I enjoy working in
             collaborative, Agile teams, and I&apos;m always keen to take on challenges that
             push what&apos;s possible.
@@ -158,7 +169,9 @@ export function About() {
             I started at Printonia Soft as a Full Stack Developer Intern in July 2025
             and moved into a full-time Full Stack Developer role in July 2026. Working
             remotely has taught me to own my features end to end, communicate clearly,
-            and ship reliably.
+            and ship reliably. Alongside development, I do manual testing (functional,
+            regression and UI) and write clear, reproducible bug reports, so I can
+            find issues and trace them back to the code.
           </p>
 
           <ul className="mt-8 grid max-w-xl grid-cols-1 gap-3" data-stagger>

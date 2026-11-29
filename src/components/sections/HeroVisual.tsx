@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Bot, Check, Globe, Sparkles, Smartphone, TrendingUp, Zap } from "lucide-react";
+import { Bot, Bug, Check, ClipboardCheck, Globe, ListChecks, Sparkles, Smartphone, TrendingUp, Zap } from "lucide-react";
 
 /** A 16-point sunburst, computed once, used as a clip-path. */
 const SUNBURST = (() => {
@@ -170,6 +170,27 @@ export function HeroVisual() {
         className="top-[8cqw] right-[12cqw]"
         delay="-5s"
         rotate="5deg"
+      />
+      <Chip
+        icon={<ClipboardCheck className={icon} strokeWidth={2.6} />}
+        label="Manual Testing"
+        className="top-[49cqw] left-[0cqw]"
+        delay="-1.8s"
+        rotate="-4deg"
+      />
+      <Chip
+        icon={<ListChecks className={icon} strokeWidth={2.6} />}
+        label="Functional Testing"
+        className="top-[71cqw] right-[0cqw]"
+        delay="-3.2s"
+        rotate="3deg"
+      />
+      <Chip
+        icon={<Bug className={icon} strokeWidth={2.6} />}
+        label="Bug Reporting"
+        className="bottom-[4cqw] left-[0cqw]"
+        delay="-4.4s"
+        rotate="-3deg"
       />
     </div>
   );

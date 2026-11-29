@@ -40,13 +40,15 @@ export function Skills() {
                 </span>
                 {title}
               </h3>
-              <ul className="flex flex-wrap gap-2.5 sm:gap-3" data-stagger>
+              <ul className="flex flex-wrap gap-2.5 sm:gap-3">
                 {items.map((item) => (
                   <li
                     key={item.name}
                     title={item.familiar ? "Working knowledge" : undefined}
                     className={`group flex min-h-12 cursor-default items-center gap-3 rounded-2xl border bg-cream/[0.03] py-2 pr-4 pl-2 transition-[background-color,color,transform,border-color] duration-300 hover:-translate-y-1 hover:border-amber hover:bg-amber hover:text-ink ${
-                      item.familiar ? "border-dashed border-cream/35 text-cream/75" : "border-cream/15"
+                      item.familiar
+                        ? "border-dashed border-cream/35 text-cream/75"
+                        : "border-cream/15"
                     }`}
                   >
                     <span
@@ -55,18 +57,15 @@ export function Skills() {
                     >
                       {item.short}
                     </span>
-                    <span className="text-sm font-semibold sm:text-[15px]">{item.name}</span>
+                    <span className="text-sm font-semibold sm:text-[15px]">
+                      {item.name}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-
-        <p className="mt-6 flex items-center justify-center gap-2 text-xs font-medium tracking-wide text-cream/60">
-          <span className="inline-block w-6 border-t-2 border-dashed border-cream/50" aria-hidden="true" />
-          Dashed outline = working knowledge, still growing
-        </p>
       </div>
     </section>
   );

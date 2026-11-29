@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { services } from "@/data/services";
 import { ServiceCard } from "@/components/ui/ServiceCard";
-import { AiArt, MobileArt, WebArt } from "@/components/ui/ServiceArt";
+import { AiArt, MobileArt, TestArt, WebArt } from "@/components/ui/ServiceArt";
 
 const art: Record<string, React.ReactNode> = {
   websites: <WebArt />,
   mobile: <MobileArt />,
   ai: <AiArt />,
+  testing: <TestArt />,
 };
 
 /** One panel open at a time; the first is open by default so the section is never empty. */

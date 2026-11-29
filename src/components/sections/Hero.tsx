@@ -21,6 +21,9 @@ const tickerItems = [
   "AWS",
   "Docker",
   "CI/CD",
+  "Manual Testing",
+  "Functional Testing",
+  "Bug reporting",
   "RAG & Gemini API",
 ];
 
@@ -72,9 +75,9 @@ export function Hero() {
               className="fade-up mt-5 max-w-md text-[0.95rem] leading-relaxed text-mute sm:text-base"
               style={{ ["--d" as string]: 650 }}
             >
-              Full Stack Developer building fast, scalable web and mobile products with
-              React, Next.js, React Native and Node.js, deployed on AWS and Docker and
-              shipped with CI/CD.
+              Full Stack Developer and Manual Tester building scalable web and mobile
+              products with React, Next.js, React Native and Node.js, tested before
+              they ship.
             </p>
 
             <div
@@ -99,7 +102,7 @@ export function Hero() {
               style={{ ["--d" as string]: 950 }}
               aria-label="What I work on"
             >
-              {["Web Apps", "Mobile Apps", "AI & Cloud"].map((tag, i) => (
+              {["Web Apps", "Mobile Apps", "Manual Testing", "AI & Cloud"].map((tag, i) => (
                 <li
                   key={tag}
                   className={`rounded-full px-3.5 py-1 text-xs font-semibold sm:text-sm ${

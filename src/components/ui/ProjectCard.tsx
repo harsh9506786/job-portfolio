@@ -372,7 +372,7 @@ export function ProjectCard({
             <Button href={project.links.live} external variant="primary">
               Live Preview
             </Button>
-          ) : (
+          ) : project.links.download ? null : (
             <Button variant="outline" arrow={false} disabled>
               Live preview coming soon
             </Button>
@@ -395,6 +395,11 @@ export function ProjectCard({
           {project.links.repo && (
             <Button href={project.links.repo} external variant="outline">
               View Code
+            </Button>
+          )}
+          {project.links.tests && (
+            <Button href={project.links.tests} external variant="outline">
+              Test Repo
             </Button>
           )}
           {project.links.download && (

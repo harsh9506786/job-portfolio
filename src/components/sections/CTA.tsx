@@ -26,7 +26,8 @@ export function CTA() {
           className="font-display text-[clamp(1.9rem,4.8vw,3.5rem)] leading-[1.05] font-extrabold tracking-tighter text-balance text-ink"
         >
           Looking for a Full Stack{" "}
-          <em className="font-serif font-normal text-cream italic">Developer?</em>
+          <em className="font-serif font-normal text-cream italic">Developer</em> or Manual{" "}
+          <em className="font-serif font-normal text-cream italic">Tester?</em>
         </h2>
         <p
           data-reveal

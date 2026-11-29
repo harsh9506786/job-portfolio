@@ -1,8 +1,8 @@
-import { Bot, Globe, Smartphone } from "lucide-react";
+import { Bot, Bug, Globe, Smartphone } from "lucide-react";
 import type { Service } from "@/types";
 
 export const servicesIntro =
-  "From database schema to deployment pipeline, I own features across the full stack, not just one layer.";
+  "From database schema to deployment pipeline, I own features across the full stack, and I test what I build before it ships.";
 
 export const services: Service[] = [
   {
@@ -55,5 +55,22 @@ export const services: Service[] = [
     ],
     tone: "orange",
     icon: Bot,
+  },
+  {
+    id: "testing",
+    index: "04",
+    title: "Manual & QA Testing",
+    tagline: "Finding bugs before your users do.",
+    description:
+      "Manual testing of web and mobile applications: writing test cases, running functional, regression and UI checks, and reporting clear, reproducible bugs. A developer's view of the code makes it faster to trace a bug to its root cause.",
+    capabilities: [
+      "Manual, functional & regression testing",
+      "UI & API testing",
+      "Test cases, bug reporting & re-testing",
+      "Agile, SDLC & STLC",
+      "Database checks with MySQL & MongoDB",
+    ],
+    tone: "cream",
+    icon: Bug,
   },
 ];

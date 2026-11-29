@@ -31,6 +31,7 @@ export const projects: Project[] = [
     features: [
       "Role-based access, vehicle management and booking flow on Next.js + Express.js",
       "JWT authentication and REST APIs across a Next.js frontend and Node.js backend",
+      "Manual testing of bookings and role-based access with bug reporting and re-testing, plus practised test automation with 16 Playwright UI and API tests in GitHub Actions",
       "Gemini AI integration for personalised, filter-aware car recommendations",
       "Search, filter and sort across the cars catalogue, with reviews and email booking confirmations",
       "Redis caching and distributed locking to prevent double bookings",
@@ -56,6 +57,7 @@ export const projects: Project[] = [
     links: {
       live: "https://car-rental-application-gray.vercel.app/",
       repo: "https://github.com/harsh9506786",
+      tests: "https://github.com/harsh9506786/drivego-playwright-tests",
     },
     caseStudy: {
       challenge:
@@ -66,6 +68,7 @@ export const projects: Project[] = [
         "Diagnosed a stale-deploy bug: CI images were tagged with a Docker Hub namespace while docker-compose.yml still used the old local tag, so Compose kept running old code.",
         "Redis cache-aside (5-minute TTL) for catalogue reads, and distributed locking so two users cannot book the same car at once.",
         "Fixed CORS across localhost, a raw EC2 IP, a DuckDNS domain and finally HTTPS, each of which was a new origin.",
+        "Testing: manual functional and regression checks on bookings and role-based access, plus 16 Playwright UI and API tests that run on every push in GitHub Actions.",
         "The AWS instance is not kept running 24/7 to avoid billing. Happy to spin it up live during a call.",
       ],
     },
@@ -82,6 +85,7 @@ export const projects: Project[] = [
     features: [
       "Infinite-scroll story feed",
       "Follows, bookmarks and comments, with notifications",
+      "Manually tested the core flows (sign-in, publishing, bookmarks, search, notifications) and fixed the bugs found before release",
       "Debounced search screen with genre-based discovery",
       "Hindi / English smart font detection",
       "Animated Lottie splash screen",
@@ -124,6 +128,7 @@ export const projects: Project[] = [
         "Environment-aware API config switches between a local IP in development and the live Render URL in production builds.",
         "Debounced search so a request is not fired on every keystroke, plus a dedicated backend search endpoint.",
         "A full performance pass across screens and media loading.",
+        "Testing: manual functional and regression checks after each change, with bugs logged, fixed and re-tested before the signed release APK.",
       ],
     },
   },

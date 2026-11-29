@@ -37,6 +37,8 @@ interface ProjectBase {
   links: {
     live?: string;
     repo?: string;
+    /** Automated test suite repo (e.g. Playwright tests), shown as "Test Repo". */
+    tests?: string;
     download?: string;
   };
   /** Extra screenshots for the detail page. The primary images above are included automatically. */
@@ -56,10 +58,7 @@ type WebProjectImages = {
   category: "website" | "ai";
   /** Desktop screenshot in /public, e.g. "/projects/drivego-desktop.png". */
   desktopImage: string;
-} & (
-  | { hasMobileView: true; mobileImage: string }
-  | { hasMobileView: false }
-);
+} & ({ hasMobileView: true; mobileImage: string } | { hasMobileView: false });
 
 /** Mobile apps are shown as two phones, so both screenshots are required. */
 type MobileProjectImages = {

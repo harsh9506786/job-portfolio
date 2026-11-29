@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
                   <Button href={project.links.live} external variant="primary">
                     Live Preview
                   </Button>
-                ) : (
+                ) : project.links.download ? null : (
                   <Button variant="light" arrow={false} disabled>
                     Live preview coming soon
                   </Button>
@@ -147,6 +147,11 @@ export default async function ProjectPage({ params }: Props) {
                 {project.links.repo && (
                   <Button href={project.links.repo} external variant={secondary}>
                     View Code
+                  </Button>
+                )}
+                {project.links.tests && (
+                  <Button href={project.links.tests} external variant={secondary}>
+                    Test Repo
                   </Button>
                 )}
                 {project.links.download && (

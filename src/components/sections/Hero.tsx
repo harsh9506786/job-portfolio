@@ -79,16 +79,20 @@ export function Hero() {
               className="fade-up mt-5 max-w-md text-[0.95rem] leading-relaxed text-mute sm:text-base"
               style={{ ["--d" as string]: 650 }}
             >
-              SDET combining development and testing: building web and mobile products
-              with React, Next.js and Node.js, and testing them manually and with
-              Playwright before they ship.
+              SDET combining development and testing: building web and mobile
+              products with React, Next.js and Node.js, and testing them
+              manually and with Playwright before they ship.
             </p>
 
             <div
               className="fade-up mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
               style={{ ["--d" as string]: 800 }}
             >
-              <Button href="#work" variant="primary" className="w-full sm:w-auto">
+              <Button
+                href="#work"
+                variant="primary"
+                className="w-full sm:w-auto"
+              >
                 View My Work
               </Button>
               <Button
@@ -106,12 +110,17 @@ export function Hero() {
               style={{ ["--d" as string]: 950 }}
               aria-label="What I work on"
             >
-              {["QA", "API Testing", "Automation", "Database Testing", "Development", "Cloud & AI"].map((tag, i) => (
+              {[
+                "QA",
+                "API Testing",
+                "Automation",
+                "Database",
+                "Development",
+                "Cloud & AI",
+              ].map((tag) => (
                 <li
                   key={tag}
-                  className={`rounded-full px-3.5 py-1 text-xs font-semibold sm:text-sm ${
-                    i === 1 ? "bg-amber text-ink" : "bg-ink text-cream"
-                  }`}
+                  className="rounded-full bg-ink px-3.5 py-1 text-xs font-semibold text-cream sm:text-sm"
                 >
                   {tag}
                 </li>

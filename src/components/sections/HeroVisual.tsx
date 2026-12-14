@@ -1,5 +1,16 @@
 import Image from "next/image";
-import { Bot, Bug, Check, ClipboardCheck, Database, Globe, ListChecks, Sparkles, TrendingUp, Zap } from "lucide-react";
+import {
+  Bot,
+  Bug,
+  Check,
+  ClipboardCheck,
+  Database,
+  Globe,
+  ListChecks,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 
 /** A 16-point sunburst, computed once, used as a clip-path. */
 const SUNBURST = (() => {
@@ -16,10 +27,24 @@ const SUNBURST = (() => {
 })();
 
 /** 4-point sparkle used as decoration. */
-function Spark({ className, delay = "0s" }: { className: string; delay?: string }) {
+function Spark({
+  className,
+  delay = "0s",
+}: {
+  className: string;
+  delay?: string;
+}) {
   return (
-    <svg viewBox="0 0 24 24" className={`absolute animate-float ${className}`} style={{ animationDelay: delay }} aria-hidden="true">
-      <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z" fill="currentColor" />
+    <svg
+      viewBox="0 0 24 24"
+      className={`absolute animate-float ${className}`}
+      style={{ animationDelay: delay }}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
@@ -111,14 +136,26 @@ export function HeroVisual() {
       </div>
 
       {/* Floating UI extras */}
-      <Spark className="top-[2cqw] right-[30cqw] h-[4.5cqw] w-[4.5cqw] text-ink" delay="-1.5s" />
-      <Spark className="top-[60cqw] left-[0cqw] h-[5cqw] w-[5cqw] text-amber-deep" delay="-3.5s" />
-      <Spark className="right-[1cqw] bottom-[3cqw] h-[5.5cqw] w-[5.5cqw] text-ink" delay="-2.5s" />
+      <Spark
+        className="top-[2cqw] right-[30cqw] h-[4.5cqw] w-[4.5cqw] text-ink"
+        delay="-1.5s"
+      />
+      <Spark
+        className="top-[60cqw] left-[0cqw] h-[5cqw] w-[5cqw] text-amber-deep"
+        delay="-3.5s"
+      />
+      <Spark
+        className="right-[1cqw] bottom-[3cqw] h-[5.5cqw] w-[5.5cqw] text-ink"
+        delay="-2.5s"
+      />
       <div
         className="absolute top-[21cqw] left-[1cqw] flex animate-float items-center gap-[1cqw] rounded-full border-[0.4cqw] border-ink bg-paper px-[2cqw] py-[0.9cqw] font-display text-[max(9px,2.3cqw)] font-bold text-ink shadow-[0.7cqw_0.7cqw_0_0_var(--color-ink)]"
         style={{ ["--r" as string]: "-4deg", animationDelay: "-0.5s" }}
       >
-        <Check className="h-[2.6cqw] w-[2.6cqw] text-amber-deep" strokeWidth={3.4} />
+        <Check
+          className="h-[2.6cqw] w-[2.6cqw] text-amber-deep"
+          strokeWidth={3.4}
+        />
         Open to work
       </div>
       <div
@@ -127,10 +164,24 @@ export function HeroVisual() {
       >
         <div className="flex items-center justify-between">
           <span className="h-[1.2cqw] w-[7cqw] rounded-full bg-ink" />
-          <TrendingUp className="h-[3cqw] w-[3cqw] text-amber-deep" strokeWidth={3} />
+          <TrendingUp
+            className="h-[3cqw] w-[3cqw] text-amber-deep"
+            strokeWidth={3}
+          />
         </div>
-        <svg viewBox="0 0 100 40" className="mt-[1.6cqw] w-full" aria-hidden="true">
-          <path d="M2 34 22 26 40 30 62 14 82 18 98 5" fill="none" stroke="var(--color-amber-deep)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <svg
+          viewBox="0 0 100 40"
+          className="mt-[1.6cqw] w-full"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 34 22 26 40 30 62 14 82 18 98 5"
+            fill="none"
+            stroke="var(--color-amber-deep)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
           <circle cx="98" cy="5" r="4" fill="var(--color-ink)" />
         </svg>
       </div>
@@ -152,7 +203,7 @@ export function HeroVisual() {
       />
       <Chip
         icon={<Database className={icon} strokeWidth={2.6} />}
-        label="Database Testing"
+        label="Database"
         className="top-[59cqw] right-[1cqw]"
         delay="-4s"
         rotate="-5deg"

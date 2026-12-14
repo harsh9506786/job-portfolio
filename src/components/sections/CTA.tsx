@@ -25,16 +25,16 @@ export function CTA() {
           data-reveal
           className="font-display text-[clamp(1.9rem,4.8vw,3.5rem)] leading-[1.05] font-extrabold tracking-tighter text-balance text-ink"
         >
-          Looking for a Full Stack{" "}
-          <em className="font-serif font-normal text-cream italic">Developer</em> or Manual{" "}
-          <em className="font-serif font-normal text-cream italic">Tester?</em>
+          Looking for an{" "}
+          <em className="font-serif font-normal text-cream italic">SDET</em> who builds and{" "}
+          <em className="font-serif font-normal text-cream italic">tests?</em>
         </h2>
         <p
           data-reveal
           data-reveal-delay="0.1"
           className="mx-auto mt-4 max-w-lg text-[0.95rem] leading-relaxed text-ink/80 sm:text-base"
         >
-          I can take a feature from database to deployment. Let&apos;s talk about your team.
+          I can take a feature from database to deployment and test it before it ships. Let&apos;s talk about your team.
         </p>
         <div data-reveal data-reveal-delay="0.2" className="mt-7 flex justify-center">
           <Button href="#contact" variant="dark">

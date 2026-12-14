@@ -19,7 +19,7 @@ export function Skills() {
           eyebrow="Skills & Stack"
           title={
             <>
-              The Full <Accent tone="dark">Stack.</Accent>
+              My SDET <Accent tone="dark">Toolkit.</Accent>
             </>
           }
           className="mb-8 sm:mb-12"

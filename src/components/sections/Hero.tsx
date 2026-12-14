@@ -3,12 +3,12 @@ import { Marquee } from "@/components/ui/Marquee";
 import { HeroVisual } from "@/components/sections/HeroVisual";
 
 const headline: { word: string; accent?: boolean; br?: boolean }[] = [
-  { word: "Code" },
+  { word: "Quality" },
   { word: "That" },
   { word: "Ships,", accent: true, br: true },
   { word: "Not", br: false },
   { word: "Just", br: true },
-  { word: "Compiles." },
+  { word: "Promised." },
 ];
 
 const tickerItems = [
@@ -23,6 +23,10 @@ const tickerItems = [
   "CI/CD",
   "Manual Testing",
   "Functional Testing",
+  "Playwright",
+  "API Testing",
+  "Postman",
+  "SQL",
   "Bug reporting",
   "RAG & Gemini API",
 ];
@@ -75,9 +79,9 @@ export function Hero() {
               className="fade-up mt-5 max-w-md text-[0.95rem] leading-relaxed text-mute sm:text-base"
               style={{ ["--d" as string]: 650 }}
             >
-              Full Stack Developer and Manual Tester building scalable web and mobile
-              products with React, Next.js, React Native and Node.js, tested before
-              they ship.
+              SDET combining development and testing: building web and mobile products
+              with React, Next.js and Node.js, and testing them manually and with
+              Playwright before they ship.
             </p>
 
             <div
@@ -102,7 +106,7 @@ export function Hero() {
               style={{ ["--d" as string]: 950 }}
               aria-label="What I work on"
             >
-              {["Web Apps", "Mobile Apps", "Manual Testing", "AI & Cloud"].map((tag, i) => (
+              {["QA", "API Testing", "Automation", "Database Testing", "Development", "Cloud & AI"].map((tag, i) => (
                 <li
                   key={tag}
                   className={`rounded-full px-3.5 py-1 text-xs font-semibold sm:text-sm ${

@@ -8,13 +8,13 @@ import { Accent, SectionHeading } from "@/components/ui/SectionHeading";
 interface Brief {
   title: string;
   summary: string;
-  projectType: string;
-  pages: string[];
-  mustHave: string[];
-  later: string[];
-  phases: { name: string; duration: string; work: string }[];
-  totalTime: string;
-  firstStep: string;
+  featureType: string;
+  functional: string[];
+  negative: string[];
+  apiDb: string[];
+  automation: { name: string; tool: string; work: string }[];
+  suiteSize: string;
+  automateFirst: string;
 }
 
 type Status =
@@ -26,9 +26,9 @@ type Status =
 const MAX_IDEA = 600;
 
 const EXAMPLES = [
-  "A restaurant website with online ordering and table booking",
-  "A mobile app where gym members book classes and pay online",
-  "A dashboard where managers assign tasks and track team progress",
+  "A login page with email, password and OTP verification",
+  "A booking API where users reserve a car for selected dates",
+  "A checkout flow with coupon codes and online payment",
 ];
 
 const fieldBase =
@@ -63,7 +63,7 @@ export function AiBrief() {
     e.preventDefault();
     if (loading) return;
     if (tooShort) {
-      setStatus({ state: "error", message: "Please write a bit more about your idea (a line or two)." });
+      setStatus({ state: "error", message: "Please write a bit more about the feature (a line or two)." });
       return;
     }
     setStatus({ state: "loading" });
@@ -87,7 +87,7 @@ export function AiBrief() {
       if (body.code === "off_topic") {
         setStatus({
           state: "error",
-          message: "That doesn't look like a website or app idea. Tell me what you'd like to build and the AI will scope it.",
+          message: "That doesn't look like a software feature. Describe a feature (like a login page or a booking API) and the AI will draft a test plan.",
         });
         return;
       }
@@ -100,7 +100,7 @@ export function AiBrief() {
       }
       setStatus({
         state: "error",
-        message: body.message ?? "Couldn't generate the brief just now. Please try again in a moment.",
+        message: body.message ?? "Couldn't generate the test plan just now. Please try again in a moment.",
       });
     } catch {
       setStatus({ state: "error", message: "Couldn't reach the server. Check your connection and try again." });
@@ -124,17 +124,17 @@ export function AiBrief() {
           eyebrow="Live AI Demo"
           title={
             <>
-              Idea in. <Accent>Mini proposal</Accent> out.
+              Feature in. <Accent>Test plan</Accent> out.
             </>
           }
-          description="A working demo of my Gemini API integration. Write two lines about an app or website idea and AI turns it into pages, features, a rough timeline and what to build first."
+          description="A working demo of my Gemini API integration, built the way I think as an SDET. Describe a feature in a line or two and AI drafts test cases, edge cases, API and database checks and what to automate first."
           className="mb-8 sm:mb-10"
         />
 
         <div className="rounded-[2rem] border-2 border-ink bg-cream p-6 shadow-[8px_8px_0_0_var(--color-amber)] sm:p-9">
           <form onSubmit={generate} noValidate>
             <label htmlFor="ai-brief-idea" className="mb-2 block font-display text-sm font-bold tracking-tight">
-              Your idea
+              Your feature
             </label>
             <textarea
               id="ai-brief-idea"
@@ -145,7 +145,7 @@ export function AiBrief() {
                 setIdea(e.target.value);
                 if (status.state === "error") setStatus({ state: "idle" });
               }}
-              placeholder="e.g. A restaurant website with online ordering and table booking"
+              placeholder="e.g. A login page with email, password and OTP verification"
               className={`${fieldBase} resize-y`}
             />
             <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -182,12 +182,12 @@ export function AiBrief() {
               {loading ? (
                 <>
                   <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" />
-                  Reading your idea…
+                  Reading your feature…
                 </>
               ) : (
                 <>
                   <Sparkles className="h-5 w-5" aria-hidden="true" />
-                  Generate my brief
+                  Generate my test plan
                 </>
               )}
             </button>
@@ -197,10 +197,10 @@ export function AiBrief() {
             <div ref={resultRef} aria-live="polite" className="mt-8 border-t-2 border-dashed border-ink/25 pt-8">
               <motion.div {...grow(0)}>
                 <p className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  <span className="rounded-full bg-ink px-3 py-1 text-cream">{status.brief.projectType}</span>
+                  <span className="rounded-full bg-ink px-3 py-1 text-cream">{status.brief.featureType}</span>
                   <span className="inline-flex items-center gap-1.5 text-mute">
                     <Sparkles className="h-3.5 w-3.5 text-amber-deep" aria-hidden="true" />
-                    Made by AI just now. A rough estimate.
+                    Made by AI just now. A starting point, not a full test suite.
                   </span>
                 </p>
                 <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{status.brief.title}</h3>
@@ -209,34 +209,34 @@ export function AiBrief() {
 
               <motion.div {...grow(0.12)} className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div className={panel}>
-                  <h4 className={panelTitle}>Pages and screens</h4>
-                  <Bullets items={status.brief.pages} />
+                  <h4 className={panelTitle}>Functional test cases</h4>
+                  <Bullets items={status.brief.functional} />
                 </div>
                 <div className={panel}>
-                  <h4 className={panelTitle}>Needed for launch</h4>
-                  <Bullets items={status.brief.mustHave} />
+                  <h4 className={panelTitle}>Negative and edge cases</h4>
+                  <Bullets items={status.brief.negative} />
                 </div>
                 <div className={panel}>
-                  <h4 className={panelTitle}>Can wait for later</h4>
-                  <Bullets items={status.brief.later} />
+                  <h4 className={panelTitle}>API and database checks</h4>
+                  <Bullets items={status.brief.apiDb} />
                 </div>
               </motion.div>
 
               <motion.div {...grow(0.24)} className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
                 <div className={panel}>
                   <div className="mb-3 flex items-baseline justify-between gap-3">
-                    <h4 className="font-display text-sm font-bold tracking-tight">Rough timeline</h4>
-                    <p className="font-display text-lg font-extrabold text-amber-deep">{status.brief.totalTime}</p>
+                    <h4 className="font-display text-sm font-bold tracking-tight">Automation plan</h4>
+                    <p className="font-display text-lg font-extrabold text-amber-deep">{status.brief.suiteSize}</p>
                   </div>
                   <ol className="space-y-3">
-                    {status.brief.phases.map((p, i) => (
+                    {status.brief.automation.map((p, i) => (
                       <li key={p.name} className="flex gap-3">
                         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-cream">
                           {i + 1}
                         </span>
                         <span className="text-sm leading-snug">
                           <span className="font-bold">{p.name}</span>
-                          <span className="text-mute"> · {p.duration}</span>
+                          <span className="text-mute"> · {p.tool}</span>
                           <span className="mt-0.5 block text-mute">{p.work}</span>
                         </span>
                       </li>
@@ -244,8 +244,8 @@ export function AiBrief() {
                   </ol>
                 </div>
                 <div className="rounded-2xl border-2 border-ink bg-amber-soft p-5">
-                  <h4 className={panelTitle}>Start with this</h4>
-                  <p className="text-sm leading-relaxed text-ink">{status.brief.firstStep}</p>
+                  <h4 className={panelTitle}>Automate this first</h4>
+                  <p className="text-sm leading-relaxed text-ink">{status.brief.automateFirst}</p>
                 </div>
               </motion.div>
 
@@ -259,7 +259,7 @@ export function AiBrief() {
                   className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full border-2 border-ink px-6 font-display text-base font-bold transition-colors duration-300 hover:bg-ink hover:text-cream sm:w-auto"
                 >
                   <RotateCcw className="h-5 w-5" aria-hidden="true" />
-                  Try another idea
+                  Try another feature
                 </button>
               </motion.div>
               <p className="mt-4 text-xs text-mute">

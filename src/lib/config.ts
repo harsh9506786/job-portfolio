@@ -13,26 +13,28 @@ const WHATSAPP_MESSAGE =
 export const siteConfig = {
   name: "Harshvardhan",
   fullName: "Harshvardhan Sharma",
-  jobTitle: "Full Stack Developer",
+  jobTitle: "SDET (Software Development Engineer in Test)",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(
     /\/$/,
     "",
   ),
   locale: "en_IN",
   title:
-    "Harshvardhan Sharma — Full Stack Developer & Manual Tester (React, Next.js, Node.js)",
+    "Harshvardhan Sharma — SDET | Test Automation, Manual Testing & Development (Playwright, React, Node.js)",
   description:
-    "Full Stack Developer and Manual Tester building fast, scalable web and mobile products with React, Next.js, React Native and Node.js, and testing them with functional, regression and UI testing. Open to full-time roles.",
+    "SDET combining development and testing: manual functional, regression, UI and API testing, Playwright test automation, CI/CD with GitHub Actions, Docker, AWS and SQL, on top of a full-stack background in React, Next.js and Node.js. Open to full-time roles.",
   keywords: [
+    "SDET",
+    "software development engineer in test",
+    "Playwright",
+    "test automation",
+    "QA engineer",
+    "manual tester",
+    "software tester",
+    "API testing",
     "full stack developer",
     "React developer",
-    "Next.js developer",
-    "React Native developer",
     "Node.js developer",
-    "hire full stack developer",
-    "manual tester",
-    "QA tester",
-    "software tester",
   ],
   whatsapp: {
     number: WHATSAPP_NUMBER,

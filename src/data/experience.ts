@@ -3,11 +3,11 @@ import type { LucideIcon } from "lucide-react";
 
 /** Current employer. The bullets below describe the work done there. */
 export const job = {
-  title: "Full Stack Developer (Development & Testing)",
+  title: "SDET (Development & Testing)",
   company: "Printonia Soft",
   place: "Pune (Remote)",
   roles: [
-    { period: "July 2026 – Present", title: "Full Stack Developer (Development & Testing)" },
+    { period: "July 2026 – Present", title: "SDET (Development & Testing)" },
     { period: "July 2025 – June 2026", title: "Full Stack Developer Intern" },
   ],
   points: [

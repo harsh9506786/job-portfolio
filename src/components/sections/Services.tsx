@@ -15,7 +15,7 @@ export function Services() {
           eyebrow="What I Do"
           title={
             <>
-              What I <Accent>Build</Accent>, End to End.
+              What I <Accent>Test</Accent> & Build, End to End.
             </>
           }
           description={servicesIntro}

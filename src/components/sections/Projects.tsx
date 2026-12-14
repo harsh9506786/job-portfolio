@@ -23,7 +23,7 @@ export function Projects() {
               Selected Work. <Accent>Real</Accent> Experiences.
             </>
           }
-          description="Web, mobile and AI projects I've built, with the stack and the engineering decisions behind each."
+          description="Web, mobile and AI projects I've built and tested, with the stack and the engineering decisions behind each."
           className="mb-8 sm:mb-10"
         />
         <ProjectShowcase />

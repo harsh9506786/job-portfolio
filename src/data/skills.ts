@@ -5,7 +5,7 @@ import type { SkillGroup } from "@/types";
 export const skillGroups: SkillGroup[] = [
   {
     id: "testing",
-    title: "Manual & QA Testing",
+    title: "Testing & Automation",
     icon: Bug,
     items: [
       { name: "Manual Testing", short: "Mt" },
@@ -13,7 +13,10 @@ export const skillGroups: SkillGroup[] = [
       { name: "Regression Testing", short: "Rt" },
       { name: "UI Testing", short: "Ui" },
       { name: "API Testing", short: "Ap" },
+      { name: "Postman", short: "Pm" },
+      { name: "Playwright", short: "Pw", familiar: true },
       { name: "Bug Reporting & Re-testing", short: "Br" },
+      { name: "Jira", short: "Ji" },
       { name: "Agile Methodology", short: "Ag" },
       { name: "SDLC & STLC", short: "St" },
     ],
@@ -28,8 +31,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Python", short: "Py" },
       { name: "SQL", short: "Sq" },
       { name: "HTML/CSS", short: "Ht" },
-      { name: "C++", short: "C+" },
-      { name: "Dart", short: "Da" },
     ],
   },
   {
@@ -50,6 +51,16 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "database",
+    title: "Databases",
+    icon: Database,
+    items: [
+      { name: "MongoDB", short: "Mo" },
+      { name: "MySQL", short: "My" },
+      { name: "Redis", short: "Rd" },
+    ],
+  },
+  {
     id: "ai",
     title: "AI / GenAI",
     icon: Brain,
@@ -63,20 +74,11 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "database",
-    title: "Databases",
-    icon: Database,
-    items: [
-      { name: "MongoDB", short: "Mo" },
-      { name: "MySQL", short: "My" },
-      { name: "Redis", short: "Rd" },
-    ],
-  },
-  {
     id: "cloud",
     title: "Cloud & DevOps",
     icon: Cloud,
     items: [
+      { name: "Git & GitHub", short: "Gt" },
       { name: "AWS (EC2, S3, IAM, CloudFront)", short: "Aw" },
       { name: "Docker", short: "Dk" },
       { name: "GitHub Actions", short: "GA" },

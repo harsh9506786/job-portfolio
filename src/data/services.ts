@@ -1,43 +1,43 @@
-import { Bot, Bug, Globe, Smartphone } from "lucide-react";
+import { Bot, Bug, Globe } from "lucide-react";
 import type { Service } from "@/types";
 
 export const servicesIntro =
-  "From database schema to deployment pipeline, I own features across the full stack, and I test what I build before it ships.";
+  "I test web, mobile and API products end to end, and because I build them too, I can trace a bug from the screen down to the database.";
 
 export const services: Service[] = [
   {
-    id: "websites",
+    id: "testing",
     index: "01",
-    title: "Full-Stack Web Development",
+    title: "Testing & QA Automation",
+    tagline: "Finding bugs before your users do.",
+    description:
+      "Manual QA, API testing with Postman, database checks with SQL and Playwright automation in GitHub Actions. A developer's view of the code makes it faster to trace a bug to its root cause.",
+    capabilities: [
+      "QA: manual, functional, regression & UI testing",
+      "API testing with Postman",
+      "Database testing with SQL, MySQL & MongoDB",
+      "QA automation with Playwright in GitHub Actions",
+      "Test cases, Jira bug reporting, Agile, SDLC & STLC",
+    ],
+    tone: "cream",
+    icon: Bug,
+  },
+  {
+    id: "websites",
+    index: "02",
+    title: "Web & Mobile App Development",
     tagline: "From the UI to the API to the database.",
     description:
-      "Fast, responsive web applications built with React and Next.js on the front end, and Node.js and Express APIs behind them.",
+      "Fast, responsive web apps built with React and Next.js, and cross-platform mobile apps built with React Native and Flutter, backed by Node.js and Express APIs.",
     capabilities: [
       "React.js & Next.js",
+      "React Native (Expo) & Flutter",
       "Node.js & Express.js REST APIs",
       "JWT authentication & role-based access",
       "MongoDB, MySQL & Redis",
-      "Responsive, performance-minded interfaces",
-    ],
-    tone: "cream",
-    icon: Globe,
-  },
-  {
-    id: "mobile",
-    index: "02",
-    title: "Mobile App Development",
-    tagline: "One codebase, native feel.",
-    description:
-      "Cross-platform apps built with React Native (Expo) and Flutter, connected to Node.js backends and shipped as real installable builds.",
-    capabilities: [
-      "React Native (Expo)",
-      "Flutter & Dart",
-      "Firebase Authentication",
-      "Android APK builds & distribution",
-      "App performance optimisation",
     ],
     tone: "dark",
-    icon: Smartphone,
+    icon: Globe,
   },
   {
     id: "ai",
@@ -55,22 +55,5 @@ export const services: Service[] = [
     ],
     tone: "orange",
     icon: Bot,
-  },
-  {
-    id: "testing",
-    index: "04",
-    title: "Manual & QA Testing",
-    tagline: "Finding bugs before your users do.",
-    description:
-      "Manual testing of web and mobile applications: writing test cases, running functional, regression and UI checks, and reporting clear, reproducible bugs. A developer's view of the code makes it faster to trace a bug to its root cause.",
-    capabilities: [
-      "Manual, functional & regression testing",
-      "UI & API testing",
-      "Test cases, bug reporting & re-testing",
-      "Agile, SDLC & STLC",
-      "Database checks with MySQL & MongoDB",
-    ],
-    tone: "cream",
-    icon: Bug,
   },
 ];

@@ -119,7 +119,7 @@ export function HeroVisual() {
           Harshvardhan
         </span>
         <span className="font-display text-[max(9px,2.4cqw)] leading-none font-bold text-mute">
-          SDET
+          QA Engineer
         </span>
       </div>
 

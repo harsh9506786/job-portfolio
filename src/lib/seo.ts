@@ -51,8 +51,12 @@ export function buildJsonLd() {
         url: siteConfig.url,
         description: siteConfig.description,
         knowsAbout: [
-          "Software development engineer in test (SDET)",
+          "QA engineering",
           "Manual testing",
+          "API testing with Postman",
+          "SQL and database testing",
+          "CI/CD with GitHub Actions",
+          "JavaScript and TypeScript",
           "Test automation with Playwright",
           "Full stack development",
           "React",

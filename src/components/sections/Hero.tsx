@@ -79,9 +79,10 @@ export function Hero() {
               className="fade-up mt-5 max-w-md text-[0.95rem] leading-relaxed text-mute sm:text-base"
               style={{ ["--d" as string]: 650 }}
             >
-              SDET combining development and testing: building web and mobile
-              products with React, Next.js and Node.js, and testing them
-              manually and with Playwright before they ship.
+              QA Engineer with hands-on manual testing, API testing and SQL
+              checks, plus CI/CD and JavaScript/TypeScript automation with
+              Playwright, on a full-stack background in React, Next.js and
+              Node.js.
             </p>
 
             <div

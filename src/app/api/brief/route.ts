@@ -15,7 +15,9 @@ export const runtime = "nodejs";
  * whole site (so nobody can burn through the API quota).
  */
 
-const GEMINI_BASE = process.env.GEMINI_API_BASE ?? "https://generativelanguage.googleapis.com/v1beta";
+const GEMINI_BASE =
+  process.env.GEMINI_API_BASE ??
+  "https://generativelanguage.googleapis.com/v1beta";
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 const MIN_IDEA = 15;
@@ -25,7 +27,13 @@ const RATE_LIMIT = 5; // test plans per IP
 const RATE_WINDOW_MS = 60 * 60 * 1000; // per hour
 const DAILY_CAP = 150; // test plans for the whole site per day
 
-const FEATURE_TYPES = ["Web UI", "API", "Mobile App", "Data / Database", "Something else"] as const;
+const FEATURE_TYPES = [
+  "Web UI",
+  "API",
+  "Mobile App",
+  "Data / Database",
+  "Something else",
+] as const;
 
 // In-memory counters: fine for a single instance. Use Redis/Upstash for multi-instance deploys.
 const hits = new Map<string, number[]>();
@@ -57,10 +65,13 @@ function dailyCapReached(): boolean {
 }
 
 function json(body: Record<string, unknown>, status: number) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
-const SYSTEM_PROMPT = `You are the test-planning assistant on the portfolio website of Harshvardhan Sharma, an SDET (software development engineer in test) based in India. This is a live demo of his Gemini API integration.
+const SYSTEM_PROMPT = `You are the test-planning assistant on the portfolio website of Harshvardhan Sharma, a QA Engineer based in India. This is a live demo of his Gemini API integration.
 He tests web, mobile and API features: manual functional, regression and UI testing, API testing with Postman, Playwright UI and API automation in GitHub Actions, and SQL database checks.
 
 A visitor describes a software feature (a page, a flow, an API or a screen). Turn it into a short, practical draft test plan.
@@ -87,16 +98,23 @@ Answer with ONLY this JSON shape:
 }
 Use 3 or 4 items in automation.`;
 
-const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const text = (v: unknown, max: number) =>
+  typeof v === "string" ? v.trim().slice(0, max) : "";
 const list = (v: unknown, count: number, max: number) =>
-  Array.isArray(v) ? v.map((x) => text(x, max)).filter(Boolean).slice(0, count) : [];
+  Array.isArray(v)
+    ? v
+        .map((x) => text(x, max))
+        .filter(Boolean)
+        .slice(0, count)
+    : [];
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
   if (origin && host) {
     try {
-      if (new URL(origin).host !== host) return json({ code: "forbidden" }, 403);
+      if (new URL(origin).host !== host)
+        return json({ code: "forbidden" }, 403);
     } catch {
       return json({ code: "forbidden" }, 403);
     }
@@ -116,18 +134,45 @@ export async function POST(request: Request) {
 
   const idea = typeof data.idea === "string" ? data.idea.trim() : "";
   if (idea.length < MIN_IDEA) {
-    return json({ code: "invalid", message: "Please write a bit more about the feature (a line or two)." }, 422);
+    return json(
+      {
+        code: "invalid",
+        message: "Please write a bit more about the feature (a line or two).",
+      },
+      422,
+    );
   }
   if (idea.length > MAX_IDEA) {
-    return json({ code: "invalid", message: `Please keep your description under ${MAX_IDEA} characters.` }, 422);
+    return json(
+      {
+        code: "invalid",
+        message: `Please keep your description under ${MAX_IDEA} characters.`,
+      },
+      422,
+    );
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (rateLimited(ip)) {
-    return json({ code: "rate_limited", message: "You've used the test plan demo a few times already. Please try again in an hour." }, 429);
+    return json(
+      {
+        code: "rate_limited",
+        message:
+          "You've used the test plan demo a few times already. Please try again in an hour.",
+      },
+      429,
+    );
   }
   if (dailyCapReached()) {
-    return json({ code: "busy", message: "The AI demo has hit its daily limit. Please try again tomorrow, or message me directly." }, 503);
+    return json(
+      {
+        code: "busy",
+        message:
+          "The AI demo has hit its daily limit. Please try again tomorrow, or message me directly.",
+      },
+      503,
+    );
   }
 
   let output = "";
@@ -137,23 +182,44 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: `Visitor's feature:\n"""\n${idea}\n"""` }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.5, maxOutputTokens: 3000 },
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: `Visitor's feature:\n"""\n${idea}\n"""` }],
+          },
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          temperature: 0.5,
+          maxOutputTokens: 3000,
+        },
       }),
       signal: AbortSignal.timeout(25_000),
     });
     if (!res.ok) {
       // Visible in the host's function logs.
-      console.error("Gemini rejected the request:", res.status, await res.text().catch(() => ""));
+      console.error(
+        "Gemini rejected the request:",
+        res.status,
+        await res.text().catch(() => ""),
+      );
       if (res.status === 429 || res.status >= 500) {
-        return json({ code: "busy", message: "The AI is busy right now. Please try again in a minute." }, 503);
+        return json(
+          {
+            code: "busy",
+            message: "The AI is busy right now. Please try again in a minute.",
+          },
+          503,
+        );
       }
       return json({ code: "failed" }, 502);
     }
     const body = (await res.json()) as {
       candidates?: { content?: { parts?: { text?: string }[] } }[];
     };
-    output = (body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
+    output = (body.candidates?.[0]?.content?.parts ?? [])
+      .map((p) => p.text ?? "")
+      .join("");
   } catch (err) {
     console.error("Could not reach Gemini:", err);
     return json({ code: "failed" }, 502);
@@ -161,9 +227,14 @@ export async function POST(request: Request) {
 
   let parsed: Record<string, unknown>;
   try {
-    parsed = JSON.parse(output.replace(/^```(?:json)?\s*|\s*```$/g, "")) as Record<string, unknown>;
+    parsed = JSON.parse(
+      output.replace(/^```(?:json)?\s*|\s*```$/g, ""),
+    ) as Record<string, unknown>;
   } catch {
-    console.error("Gemini returned something that is not JSON:", output.slice(0, 200));
+    console.error(
+      "Gemini returned something that is not JSON:",
+      output.slice(0, 200),
+    );
     return json({ code: "failed" }, 502);
   }
 
@@ -172,12 +243,18 @@ export async function POST(request: Request) {
   const automation = (Array.isArray(parsed.automation) ? parsed.automation : [])
     .map((p) => {
       const o = (p ?? {}) as Record<string, unknown>;
-      return { name: text(o.name, 60), tool: text(o.tool, 30), work: text(o.work, 220) };
+      return {
+        name: text(o.name, 60),
+        tool: text(o.tool, 30),
+        work: text(o.work, 220),
+      };
     })
     .filter((p) => p.name)
     .slice(0, 4);
 
-  const featureType = (FEATURE_TYPES as readonly string[]).includes(String(parsed.featureType))
+  const featureType = (FEATURE_TYPES as readonly string[]).includes(
+    String(parsed.featureType),
+  )
     ? String(parsed.featureType)
     : "Something else";
 
@@ -193,8 +270,17 @@ export async function POST(request: Request) {
     automateFirst: text(parsed.automateFirst, 260),
   };
 
-  if (!brief.title || !brief.summary || brief.functional.length === 0 || brief.negative.length === 0 || automation.length === 0) {
-    console.error("Gemini brief was missing parts:", JSON.stringify(parsed).slice(0, 300));
+  if (
+    !brief.title ||
+    !brief.summary ||
+    brief.functional.length === 0 ||
+    brief.negative.length === 0 ||
+    automation.length === 0
+  ) {
+    console.error(
+      "Gemini brief was missing parts:",
+      JSON.stringify(parsed).slice(0, 300),
+    );
     return json({ code: "failed" }, 502);
   }
 

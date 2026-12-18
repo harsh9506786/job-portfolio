@@ -14,6 +14,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "UI Testing", short: "Ui" },
       { name: "API Testing", short: "Ap" },
       { name: "Postman", short: "Pm" },
+      { name: "SQL Data Checks", short: "Sq" },
+      { name: "CI/CD Testing", short: "Ci" },
       { name: "Playwright", short: "Pw", familiar: true },
       { name: "Bug Reporting & Re-testing", short: "Br" },
       { name: "Jira", short: "Ji" },

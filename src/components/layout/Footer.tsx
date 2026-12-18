@@ -14,7 +14,11 @@ export function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <a href="#home" className="inline-flex items-center gap-2.5" aria-label={`${siteConfig.name} — back to top`}>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2.5"
+              aria-label={`${siteConfig.name} — back to top`}
+            >
               <span className="grid h-10 w-10 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-amber">
                 H
               </span>
@@ -24,13 +28,16 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-5 max-w-xs leading-relaxed text-mute">
-              SDET building and testing web, mobile and AI products, with manual and
-              Playwright automation. Open to full-time roles.
+              QA Engineer testing web, mobile and AI products: manual and API
+              testing, SQL checks and CI/CD, with JavaScript/TypeScript
+              automation. Open to full-time roles.
             </p>
           </div>
 
           <nav aria-label="Footer">
-            <h2 className="mb-4 text-xs font-bold tracking-[0.16em] text-ink uppercase">Navigate</h2>
+            <h2 className="mb-4 text-xs font-bold tracking-[0.16em] text-ink uppercase">
+              Navigate
+            </h2>
             <ul className="space-y-1">
               {navItems.map((item) => (
                 <li key={item.id}>
@@ -43,7 +50,9 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="mb-4 text-xs font-bold tracking-[0.16em] text-ink uppercase">What I do</h2>
+            <h2 className="mb-4 text-xs font-bold tracking-[0.16em] text-ink uppercase">
+              What I do
+            </h2>
             <ul className="space-y-1">
               {services.map((s) => (
                 <li key={s.id}>
@@ -56,11 +65,18 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-xs font-bold tracking-[0.16em] text-ink uppercase">Elsewhere</h2>
+            <h2 className="mb-4 text-xs font-bold tracking-[0.16em] text-ink uppercase">
+              Elsewhere
+            </h2>
             <ul className="space-y-1">
               {siteConfig.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer me" className={linkClass}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className={linkClass}
+                  >
                     {s.label}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>

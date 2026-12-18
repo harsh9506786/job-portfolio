@@ -12,12 +12,12 @@ const highlights = [
   {
     icon: Bug,
     title: "Quality-minded testing",
-    text: "Manual functional, regression and UI testing, with clear, reproducible bug reports, re-testing of every fix and Playwright tests run in CI.",
+    text: "Manual functional, regression and UI testing, API testing with Postman and SQL data checks, with clear, reproducible Jira bug reports and re-testing of every fix.",
   },
   {
     icon: ClipboardCheck,
     title: "A developer's eye for bugs",
-    text: "Knowing how apps are built (React, Node.js, MongoDB, MySQL) helps me trace a bug to its root cause faster.",
+    text: "Knowing how apps are built (JavaScript/TypeScript, React, Node.js, MongoDB, MySQL) helps me trace a bug to its root cause faster.",
   },
   {
     icon: Rocket,
@@ -27,7 +27,7 @@ const highlights = [
   {
     icon: ShieldCheck,
     title: "Production discipline",
-    text: "JWT auth, role-based access, Docker and CI/CD with GitHub Actions, built with real deployment constraints in mind.",
+    text: "CI/CD with GitHub Actions running Playwright tests on every push, plus JWT auth and Docker, built with real deployment constraints in mind.",
   },
   {
     icon: Gauge,
@@ -44,7 +44,7 @@ const highlights = [
 const facts = [
   {
     icon: Briefcase,
-    title: "SDET (Development & Testing) @ Printonia Soft",
+    title: "QA Engineer @ Printonia Soft",
     text: "Remote · July 2026 – Present (Intern: July 2025 – June 2026)",
   },
   {
@@ -60,11 +60,11 @@ const facts = [
 ];
 
 const roleTags = [
-  { label: "SDET", rotate: "-6deg", style: "bg-ink text-cream" },
-  { label: "Playwright", rotate: "4deg", style: "bg-cream text-ink" },
-  { label: "Node.js", rotate: "-3deg", style: "bg-ink text-amber" },
+  { label: "QA Engineer", rotate: "-6deg", style: "bg-ink text-cream" },
+  { label: "API Testing", rotate: "4deg", style: "bg-cream text-ink" },
+  { label: "SQL", rotate: "-3deg", style: "bg-ink text-amber" },
   { label: "Manual Testing", rotate: "-4deg", style: "bg-amber text-ink" },
-  { label: "AWS", rotate: "5deg", style: "bg-paper text-ink" },
+  { label: "CI/CD", rotate: "5deg", style: "bg-paper text-ink" },
 ];
 
 function PortraitPanel() {
@@ -74,7 +74,7 @@ function PortraitPanel() {
         {PORTRAIT_SRC ? (
           <Image
             src={PORTRAIT_SRC}
-            alt="Portrait of Harshvardhan, SDET"
+            alt="Portrait of Harshvardhan, QA Engineer"
             fill
             sizes="(min-width: 1024px) 28rem, 90vw"
             quality={90}
@@ -95,7 +95,7 @@ function PortraitPanel() {
               <div className="space-y-2.5 px-4 py-5 font-mono text-[12px] leading-none sm:text-[13px]">
                 <p className="text-cream/50">
                   <span className="text-amber">const</span> role ={" "}
-                  <span className="text-cream">&quot;SDET&quot;</span>;
+                  <span className="text-cream">&quot;QA Engineer&quot;</span>;
                 </p>
                 <p className="text-cream/50">
                   <span className="text-amber">await</span> ship(role);
@@ -156,8 +156,8 @@ export function About() {
             data-reveal
             className="mt-6 max-w-xl text-base leading-relaxed text-cream/75 sm:text-lg"
           >
-            I&apos;m Harshvardhan, a detail-oriented SDET
-            with a solid full-stack background, building and testing everything from clean,
+            I&apos;m Harshvardhan, a detail-oriented QA Engineer
+            with a solid full-stack background, testing everything from clean,
             user-friendly interfaces to fast, scalable backends. I enjoy working in
             collaborative, Agile teams, and I&apos;m always keen to take on challenges that
             push what&apos;s possible.
@@ -167,12 +167,13 @@ export function About() {
             className="mt-4 max-w-xl text-base leading-relaxed text-cream/75 sm:text-lg"
           >
             I started at Printonia Soft as a Full Stack Developer Intern in July 2025
-            and moved into a full-time SDET role in July 2026, covering development
-            and testing. Working remotely has taught me to own my features end to end, communicate clearly,
+            and moved into a full-time QA Engineer role in July 2026, covering testing
+            and development. Working remotely has taught me to own my features end to end, communicate clearly,
             and ship reliably. Alongside development, I do manual testing (functional,
-            regression and UI), write clear, reproducible bug reports and am building
-            my Playwright test automation, so I can find issues and trace them back
-            to the code.
+            regression and UI), API testing with Postman and SQL data checks, write
+            clear, reproducible bug reports in Jira, work with CI/CD on GitHub Actions
+            and am building my Playwright automation in JavaScript/TypeScript, so I
+            can find issues and trace them back to the code.
           </p>
 
           <ul className="mt-8 grid max-w-xl grid-cols-1 gap-3" data-stagger>

@@ -127,7 +127,7 @@ export function AiBrief() {
               Feature in. <Accent>Test plan</Accent> out.
             </>
           }
-          description="A working demo of my Gemini API integration, built the way I think as an SDET. Describe a feature in a line or two and AI drafts test cases, edge cases, API and database checks and what to automate first."
+          description="A working demo of my Gemini API integration, built the way I think as a QA Engineer. Describe a feature in a line or two and AI drafts test cases, edge cases, API and database checks and what to automate first."
           className="mb-8 sm:mb-10"
         />
 
